@@ -1,0 +1,937 @@
+{
+  "scope": "Evidence audit and finite stress scenarios; not a hardware-validation certificate.",
+  "reference_audit": {
+    "coefficients": {
+      "kf_bench": 8.105219998245993e-06,
+      "kq_prediction": 1.2905098695939892e-07,
+      "kf_prediction": 9.334887188819443e-06
+    },
+    "max_bench_thrust_fit_relative_error": 0.055547150895777664,
+    "max_apc_shaft_power_fit_relative_error": 0.04952623144956725,
+    "apc_predicted_vs_bench_kf_relative_difference": 0.1517129937052364,
+    "propeller_inertia_kg_m2": 4.1e-05,
+    "combined_rotor_inertia_bound_kg_m2": 5.17765625e-05,
+    "body_inertia_status": "Compiled directly from the original DeepMind MuJoCo Menagerie X2 MJCF, transformed to COM-centered +X-forward axes.",
+    "airframe": {
+      "source": "C:\\Users\\pelek\\Desktop\\Ae352\\skydio_x2\\x2.xml",
+      "source_sha256": "b1cc5d68eb8ff154ab93a9958b58f69210865e1793eb96b30a32f46c68cc7e71",
+      "mass": 1.325,
+      "inertia": [
+        [
+          0.03665169811320772,
+          0.0,
+          0.0021000000000000133
+        ],
+        [
+          0.0,
+          0.025411698113207672,
+          0.0
+        ],
+        [
+          0.0021000000000000133,
+          0.0,
+          0.06052800000000028
+        ]
+      ],
+      "source_center_of_mass": [
+        0.0,
+        0.0,
+        0.053962264150943406
+      ],
+      "flight_center_of_mass": [
+        0.0,
+        0.0,
+        0.053962264150943406
+      ],
+      "rotor_positions": [
+        [
+          0.14,
+          0.18,
+          -0.003962264150943404
+        ],
+        [
+          -0.14,
+          0.18,
+          0.026037735849056595
+        ],
+        [
+          -0.14,
+          -0.18,
+          0.026037735849056595
+        ],
+        [
+          0.14,
+          -0.18,
+          -0.003962264150943404
+        ]
+      ],
+      "source_motor_order": [
+        1,
+        4,
+        3,
+        2
+      ],
+      "yaw_reaction_signs": [
+        -1.0,
+        1.0,
+        -1.0,
+        1.0
+      ],
+      "drag_to_thrust": 0.0201,
+      "rotor_thrust_limit": 13.0
+    },
+    "actuation_model_status": "Thrust-to-yaw ratio and actuator limit follow the MJCF. Rotor RPM/inertia, motor electrical constants, and battery are explicit proxy extensions; they are not identified in the upstream model.",
+    "nominal_kq": 1.6291492196474446e-07,
+    "battery_status": "Nominal pack voltage/capacity follow the NASA-reported X2 specifications. ESC efficiency, reserve, and electronics load remain declared assumptions tested over the listed derating scenario. No pack discharge/sag or actual X2 motor identification measurements are available.",
+    "hardware_validated": false,
+    "sources": {
+      "description": "Numeric reference facts transcribed from the linked primary sources. Manufacturer predictions are distinguished from bench data. Accessed 2026-11-19.",
+      "sunnysky": {
+        "source": "https://en.rcsunnysky.com/x-fixedwingseries/38.html",
+        "motor": "X2212-III KV980",
+        "mass_kg": 0.057,
+        "rotor_diameter_m": 0.0275,
+        "body_length_m": 0.03,
+        "kv_rpm_per_v": 980,
+        "resistance_ohm": 0.092,
+        "no_load_current_a_at_10v": 0.6,
+        "apc9045_test_bus_voltage_v": 11.1,
+        "bench_columns": [
+          "rpm",
+          "thrust_gf",
+          "battery_current_a"
+        ],
+        "bench_rows": [
+          [
+            3406,
+            100,
+            0.9
+          ],
+          [
+            4827,
+            200,
+            2.1
+          ],
+          [
+            5789,
+            300,
+            3.3
+          ],
+          [
+            6642,
+            400,
+            4.8
+          ],
+          [
+            7370,
+            500,
+            6.5
+          ],
+          [
+            9308,
+            785,
+            12.2
+          ]
+        ]
+      },
+      "apc_geometry": {
+        "source": "https://www.apcprop.com/propeller-technical-data-files/9x45E-PERF.PE0",
+        "revision": "v2025-1001; simulation date 02/24/2026",
+        "evidence_type": "manufacturer geometry calculation, not a measurement of this aircraft",
+        "propeller": "9x4.5E",
+        "mass_kg": 0.018323,
+        "polar_inertia_kg_m2": 4.1e-05,
+        "radius_m": 0.1143
+      },
+      "battery_reference": {
+        "source": "https://ntrs.nasa.gov/api/citations/20250005309/downloads/NASA%20TM20250005309.pdf",
+        "evidence_type": "NASA technical memorandum, Skydio X2 nominal specification table; not discharge-curve or pack-resistance measurements",
+        "voltage_v": 11.55,
+        "capacity_ah": 8.2
+      },
+      "electrical_assumptions": {
+        "evidence_type": "declared simulation/design assumptions, not measured X2 properties",
+        "esc_efficiency": 0.95,
+        "electronics_power_w": 30.0,
+        "usable_energy_fraction": 0.8,
+        "stress_case": "10.5 V, 80% nominal Ah, 70% usable energy, 85% ESC efficiency, 40 W electronics. These are finite engineering scenarios, not statistical confidence bounds."
+      },
+      "apc_static": {
+        "source": "https://www.apcprop.com/files/PER3_9x45E.dat",
+        "revision": "v2022-0915; simulation date 09/22/2022",
+        "evidence_type": "manufacturer aerodynamic prediction at zero advance speed; not wind-tunnel measurements",
+        "columns": [
+          "rpm",
+          "shaft_power_w",
+          "thrust_n"
+        ],
+        "rows": [
+          [
+            4000,
+            9.979,
+            1.626
+          ],
+          [
+            6000,
+            32.412,
+            3.674
+          ],
+          [
+            7000,
+            50.873,
+            5.012
+          ],
+          [
+            8000,
+            75.295,
+            6.564
+          ],
+          [
+            10000,
+            145.571,
+            10.32
+          ]
+        ]
+      }
+    }
+  },
+  "cases": {
+    "body_inertia_plus_25_percent": {
+      "plant_overrides": {
+        "inertia": [
+          [
+            0.04581462264150965,
+            0.0,
+            0.0026250000000000166
+          ],
+          [
+            0.0,
+            0.03176462264150959,
+            0.0
+          ],
+          [
+            0.0026250000000000166,
+            0.0,
+            0.07566000000000035
+          ]
+        ]
+      },
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 8.816625645205797,
+            "usable_remaining_wh": 66.95137435479421,
+            "peak_battery_power_w": 544.5823293687915,
+            "peak_battery_current_a": 47.1499852267352,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 5.749998198382341,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 5.3424076310443285,
+            "usable_remaining_wh": 70.42559236895568,
+            "peak_battery_power_w": 240.54314725498705,
+            "peak_battery_current_a": 20.826246515583293,
+            "peak_motor_current_a": 7.496287768456621,
+            "required_pack_discharge_c": 2.539786160436987,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 16.163729718848234,
+            "usable_remaining_wh": 59.60427028115177,
+            "peak_battery_power_w": 245.50156554981092,
+            "peak_battery_current_a": 21.25554680084943,
+            "peak_motor_current_a": 8.37167990013703,
+            "required_pack_discharge_c": 2.592139853762126,
+            "first_leg_distance_m": 4.974484394252169,
+            "first_leg_mean_speed_m_s": 0.9948968788504338,
+            "second_leg_distance_m": 4.974486148513204,
+            "second_leg_mean_speed_m_s": 0.9948972297026408,
+            "left_turn_deg": 90.01027629944177,
+            "max_descent_speed_m_s": 0.008928571418864512,
+            "final_height_m": 6.515009770362469e-10
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    },
+    "nominal": {
+      "plant_overrides": {},
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 8.816625645205797,
+            "usable_remaining_wh": 66.95137435479421,
+            "peak_battery_power_w": 544.5823293687915,
+            "peak_battery_current_a": 47.1499852267352,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 5.749998198382341,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 5.3424055162260125,
+            "usable_remaining_wh": 70.42559448377399,
+            "peak_battery_power_w": 240.54314725498705,
+            "peak_battery_current_a": 20.826246515583293,
+            "peak_motor_current_a": 7.496287768456621,
+            "required_pack_discharge_c": 2.539786160436987,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 16.163298739771296,
+            "usable_remaining_wh": 59.60470126022871,
+            "peak_battery_power_w": 245.50156554981157,
+            "peak_battery_current_a": 21.255546800849487,
+            "peak_motor_current_a": 8.144192837368161,
+            "required_pack_discharge_c": 2.592139853762133,
+            "first_leg_distance_m": 4.975879514544027,
+            "first_leg_mean_speed_m_s": 0.9951759029088054,
+            "second_leg_distance_m": 4.975879746991219,
+            "second_leg_mean_speed_m_s": 0.9951759493982438,
+            "left_turn_deg": 90.01823681701929,
+            "max_descent_speed_m_s": 0.008928571422633293,
+            "final_height_m": 6.516163850829867e-10
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    },
+    "body_inertia_minus_25_percent": {
+      "plant_overrides": {
+        "inertia": [
+          [
+            0.027488773584905788,
+            0.0,
+            0.00157500000000001
+          ],
+          [
+            0.0,
+            0.019058773584905753,
+            0.0
+          ],
+          [
+            0.00157500000000001,
+            0.0,
+            0.045396000000000214
+          ]
+        ]
+      },
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 8.816625645205797,
+            "usable_remaining_wh": 66.95137435479421,
+            "peak_battery_power_w": 544.5823293687915,
+            "peak_battery_current_a": 47.1499852267352,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 5.749998198382341,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 5.342404274035462,
+            "usable_remaining_wh": 70.42559572596454,
+            "peak_battery_power_w": 240.54314725498705,
+            "peak_battery_current_a": 20.826246515583293,
+            "peak_motor_current_a": 7.496287768456621,
+            "required_pack_discharge_c": 2.539786160436987,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 16.16297558925573,
+            "usable_remaining_wh": 59.60502441074427,
+            "peak_battery_power_w": 245.50156554981078,
+            "peak_battery_current_a": 21.255546800849416,
+            "peak_motor_current_a": 7.923697315815803,
+            "required_pack_discharge_c": 2.592139853762124,
+            "first_leg_distance_m": 4.977267160186824,
+            "first_leg_mean_speed_m_s": 0.9954534320373648,
+            "second_leg_distance_m": 4.9772659841310185,
+            "second_leg_mean_speed_m_s": 0.9954531968262037,
+            "left_turn_deg": 90.01714065169594,
+            "max_descent_speed_m_s": 0.008928571422793016,
+            "final_height_m": 6.516496069282168e-10
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    },
+    "rotor_inertia_propeller_only": {
+      "plant_overrides": {
+        "rotor_inertia": 4.1e-05
+      },
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 8.81705747314671,
+            "usable_remaining_wh": 66.9509425268533,
+            "peak_battery_power_w": 544.5823293687915,
+            "peak_battery_current_a": 47.1499852267352,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 5.749998198382341,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 5.34240528951267,
+            "usable_remaining_wh": 70.42559471048733,
+            "peak_battery_power_w": 240.54314725498705,
+            "peak_battery_current_a": 20.826246515583293,
+            "peak_motor_current_a": 7.496287768456621,
+            "required_pack_discharge_c": 2.539786160436987,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 16.163326827702214,
+            "usable_remaining_wh": 59.60467317229779,
+            "peak_battery_power_w": 245.47270485404542,
+            "peak_battery_current_a": 21.25304803931129,
+            "peak_motor_current_a": 8.153236430043542,
+            "required_pack_discharge_c": 2.5918351267452797,
+            "first_leg_distance_m": 4.975904868239178,
+            "first_leg_mean_speed_m_s": 0.9951809736478356,
+            "second_leg_distance_m": 4.975905066518711,
+            "second_leg_mean_speed_m_s": 0.9951810133037421,
+            "left_turn_deg": 90.00617188608119,
+            "max_descent_speed_m_s": 0.008928571423312204,
+            "final_height_m": 5.159626796583378e-10
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    },
+    "aero_torque_minus_20_percent": {
+      "plant_overrides": {
+        "kq": 1.3033193757179556e-07
+      },
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 7.286221135801828,
+            "usable_remaining_wh": 68.48177886419818,
+            "peak_battery_power_w": 544.5823293687915,
+            "peak_battery_current_a": 47.1499852267352,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 5.749998198382341,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 4.415334992546838,
+            "usable_remaining_wh": 71.35266500745317,
+            "peak_battery_power_w": 240.54314725498705,
+            "peak_battery_current_a": 20.826246515583293,
+            "peak_motor_current_a": 7.496287768456621,
+            "required_pack_discharge_c": 2.539786160436987,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 13.358638131716129,
+            "usable_remaining_wh": 62.409361868283874,
+            "peak_battery_power_w": 240.3829364022473,
+            "peak_battery_current_a": 20.812375446082015,
+            "peak_motor_current_a": 7.3030991813683075,
+            "required_pack_discharge_c": 2.538094566595368,
+            "first_leg_distance_m": 4.976061592612815,
+            "first_leg_mean_speed_m_s": 0.9952123185225631,
+            "second_leg_distance_m": 4.976061630102914,
+            "second_leg_mean_speed_m_s": 0.9952123260205828,
+            "left_turn_deg": 90.04394947635781,
+            "max_descent_speed_m_s": 0.008928571417584942,
+            "final_height_m": 0.0
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    },
+    "previous_hand_set_inertia": {
+      "plant_overrides": {
+        "inertia": [
+          [
+            0.019232,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.019232,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.036755
+          ]
+        ]
+      },
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 8.816625645205797,
+            "usable_remaining_wh": 66.95137435479421,
+            "peak_battery_power_w": 544.5823293687915,
+            "peak_battery_current_a": 47.1499852267352,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 5.749998198382341,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 5.342404306837726,
+            "usable_remaining_wh": 70.42559569316228,
+            "peak_battery_power_w": 240.54314725498705,
+            "peak_battery_current_a": 20.826246515583293,
+            "peak_motor_current_a": 7.496287768456621,
+            "required_pack_discharge_c": 2.539786160436987,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 16.162847087014747,
+            "usable_remaining_wh": 59.605152912985254,
+            "peak_battery_power_w": 245.50193470925424,
+            "peak_battery_current_a": 21.255578762705994,
+            "peak_motor_current_a": 7.799148724058428,
+            "required_pack_discharge_c": 2.5921437515495116,
+            "first_leg_distance_m": 4.977229383565106,
+            "first_leg_mean_speed_m_s": 0.9954458767130212,
+            "second_leg_distance_m": 4.977223964922285,
+            "second_leg_mean_speed_m_s": 0.995444792984457,
+            "left_turn_deg": 90.01290215024562,
+            "max_descent_speed_m_s": 0.008928571422174176,
+            "final_height_m": 6.516615671867536e-10
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    },
+    "aero_torque_plus_20_percent": {
+      "plant_overrides": {
+        "kq": 1.9549790635769336e-07
+      },
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 10.396017153593412,
+            "usable_remaining_wh": 65.37198284640658,
+            "peak_battery_power_w": 544.5823293687915,
+            "peak_battery_current_a": 47.1499852267352,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 5.749998198382341,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 6.300431809915189,
+            "usable_remaining_wh": 69.46756819008482,
+            "peak_battery_power_w": 286.0290717649212,
+            "peak_battery_current_a": 24.76442179782867,
+            "peak_motor_current_a": 8.734293164882866,
+            "required_pack_discharge_c": 3.0200514387595945,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 19.061116284242015,
+            "usable_remaining_wh": 56.70688371575798,
+            "peak_battery_power_w": 291.60168184399794,
+            "peak_battery_current_a": 25.2468988609522,
+            "peak_motor_current_a": 9.484043255780126,
+            "required_pack_discharge_c": 3.078890104994171,
+            "first_leg_distance_m": 4.975694386005884,
+            "first_leg_mean_speed_m_s": 0.9951388772011768,
+            "second_leg_distance_m": 4.975694826049975,
+            "second_leg_mean_speed_m_s": 0.995138965209995,
+            "left_turn_deg": 90.01023078892786,
+            "max_descent_speed_m_s": 0.008928571424657156,
+            "final_height_m": 9.578712121340841e-09
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    },
+    "thrust_coefficient_minus_10_percent": {
+      "plant_overrides": {
+        "kf": 7.294697998421393e-06
+      },
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 10.10359899154895,
+            "usable_remaining_wh": 65.66440100845105,
+            "peak_battery_power_w": 544.5823293687915,
+            "peak_battery_current_a": 47.1499852267352,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 5.749998198382341,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 6.123838104549022,
+            "usable_remaining_wh": 69.64416189545098,
+            "peak_battery_power_w": 287.6928213980008,
+            "peak_battery_current_a": 24.90846938510829,
+            "peak_motor_current_a": 8.462988316318677,
+            "required_pack_discharge_c": 3.0376182176961333,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 18.518006647453525,
+            "usable_remaining_wh": 57.249993352546475,
+            "peak_battery_power_w": 291.5656935864387,
+            "peak_battery_current_a": 25.243782994496858,
+            "peak_motor_current_a": 8.891992706220396,
+            "required_pack_discharge_c": 3.0785101212801047,
+            "first_leg_distance_m": 4.975256112731865,
+            "first_leg_mean_speed_m_s": 0.9950512225463729,
+            "second_leg_distance_m": 4.975257020986144,
+            "second_leg_mean_speed_m_s": 0.9950514041972289,
+            "left_turn_deg": 90.01455208055941,
+            "max_descent_speed_m_s": 0.008928571421156032,
+            "final_height_m": 7.22762121837678e-10
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    },
+    "thrust_coefficient_plus_15_percent": {
+      "plant_overrides": {
+        "kf": 9.32100299798289e-06
+      },
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 7.397985057195388,
+            "usable_remaining_wh": 68.37001494280462,
+            "peak_battery_power_w": 544.5823293687915,
+            "peak_battery_current_a": 47.1499852267352,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 5.749998198382341,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 4.481953439913844,
+            "usable_remaining_wh": 71.28604656008616,
+            "peak_battery_power_w": 240.54314725498705,
+            "peak_battery_current_a": 20.826246515583293,
+            "peak_motor_current_a": 7.496287768456621,
+            "required_pack_discharge_c": 2.539786160436987,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 13.563887629394104,
+            "usable_remaining_wh": 62.2041123706059,
+            "peak_battery_power_w": 240.3829364022473,
+            "peak_battery_current_a": 20.812375446082015,
+            "peak_motor_current_a": 7.3030991813683075,
+            "required_pack_discharge_c": 2.538094566595368,
+            "first_leg_distance_m": 4.9766121428928365,
+            "first_leg_mean_speed_m_s": 0.9953224285785673,
+            "second_leg_distance_m": 4.976611624496067,
+            "second_leg_mean_speed_m_s": 0.9953223248992135,
+            "left_turn_deg": 90.0240935786076,
+            "max_descent_speed_m_s": 0.00892857142332817,
+            "final_height_m": 5.677083668556267e-10
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    },
+    "mass_minus_5_percent": {
+      "plant_overrides": {
+        "mass": 1.2587499999999998
+      },
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 8.259846415743201,
+            "usable_remaining_wh": 67.5081535842568,
+            "peak_battery_power_w": 544.5823293687915,
+            "peak_battery_current_a": 47.1499852267352,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 5.749998198382341,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 5.005157952768117,
+            "usable_remaining_wh": 70.76284204723189,
+            "peak_battery_power_w": 240.54314725498705,
+            "peak_battery_current_a": 20.826246515583293,
+            "peak_motor_current_a": 7.496287768456621,
+            "required_pack_discharge_c": 2.539786160436987,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 15.144483632591097,
+            "usable_remaining_wh": 60.623516367408904,
+            "peak_battery_power_w": 240.3829364022473,
+            "peak_battery_current_a": 20.812375446082015,
+            "peak_motor_current_a": 7.807594315520336,
+            "required_pack_discharge_c": 2.538094566595368,
+            "first_leg_distance_m": 4.975882150931218,
+            "first_leg_mean_speed_m_s": 0.9951764301862436,
+            "second_leg_distance_m": 4.975882388633639,
+            "second_leg_mean_speed_m_s": 0.9951764777267279,
+            "left_turn_deg": 90.02025596119366,
+            "max_descent_speed_m_s": 0.008928571422865138,
+            "final_height_m": 6.19452702304739e-10
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    },
+    "mass_plus_5_percent": {
+      "plant_overrides": {
+        "mass": 1.39125
+      },
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 9.386694576278973,
+            "usable_remaining_wh": 66.38130542372103,
+            "peak_battery_power_w": 544.5823293687915,
+            "peak_battery_current_a": 47.1499852267352,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 5.749998198382341,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 5.688653870396697,
+            "usable_remaining_wh": 70.07934612960331,
+            "peak_battery_power_w": 261.3973656052176,
+            "peak_battery_current_a": 22.631806545906283,
+            "peak_motor_current_a": 7.853482301168995,
+            "required_pack_discharge_c": 2.759976408037352,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 17.207648156343907,
+            "usable_remaining_wh": 58.56035184365609,
+            "peak_battery_power_w": 266.10778347483506,
+            "peak_battery_current_a": 23.039634932886152,
+            "peak_motor_current_a": 8.480628087164181,
+            "required_pack_discharge_c": 2.8097115771812384,
+            "first_leg_distance_m": 4.975877303929481,
+            "first_leg_mean_speed_m_s": 0.9951754607858962,
+            "second_leg_distance_m": 4.975877547548611,
+            "second_leg_mean_speed_m_s": 0.9951755095097221,
+            "left_turn_deg": 90.01645280032928,
+            "max_descent_speed_m_s": 0.008928571423048688,
+            "final_height_m": 6.836959584596193e-10
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    },
+    "battery_and_loss_derating": {
+      "plant_overrides": {
+        "battery_voltage": 10.5,
+        "battery_capacity": 6.56,
+        "battery_usable_fraction": 0.7,
+        "esc_efficiency": 0.85,
+        "electronics_power": 40.0
+      },
+      "controller": "fixed nominal coefficients with integral altitude feedback; no plant-parameter retuning",
+      "flights": {
+        "hover": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 132.0,
+            "energy_wh": 10.091130623073125,
+            "usable_remaining_wh": 38.12486937692687,
+            "peak_battery_power_w": 615.1214269415905,
+            "peak_battery_current_a": 58.58299304205624,
+            "peak_motor_current_a": 15.993804002589986,
+            "required_pack_discharge_c": 8.9303343051915,
+            "demonstration_duration_s": 120.0
+          },
+          "failed_checks": []
+        },
+        "circle": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 80.0,
+            "energy_wh": 6.114714661925798,
+            "usable_remaining_wh": 42.1012853380742,
+            "peak_battery_power_w": 275.31292928498556,
+            "peak_battery_current_a": 26.220278979522433,
+            "peak_motor_current_a": 7.496287768456621,
+            "required_pack_discharge_c": 3.99699374687842,
+            "demonstration_duration_s": 60.0
+          },
+          "failed_checks": []
+        },
+        "maneuver": {
+          "passed": true,
+          "metrics": {
+            "duration_s": 242.0,
+            "energy_wh": 18.499830617652922,
+            "usable_remaining_wh": 29.716169382347072,
+            "peak_battery_power_w": 280.85469090861295,
+            "peak_battery_current_a": 26.74806580082028,
+            "peak_motor_current_a": 8.144192837368161,
+            "required_pack_discharge_c": 4.0774490550030915,
+            "first_leg_distance_m": 4.975879514544027,
+            "first_leg_mean_speed_m_s": 0.9951759029088054,
+            "second_leg_distance_m": 4.975879746991219,
+            "second_leg_mean_speed_m_s": 0.9951759493982438,
+            "left_turn_deg": 90.01823681701929,
+            "max_descent_speed_m_s": 0.008928571422633293,
+            "final_height_m": 6.516163850829867e-10
+          },
+          "failed_checks": []
+        }
+      },
+      "passed": true
+    }
+  },
+  "all_cases_completed": true,
+  "nominal_passed": true,
+  "stress_cases_passed": 11
+}

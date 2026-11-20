@@ -1,0 +1,444 @@
+{
+  "generated_at": "2026-11-19T22:45:31.945738-06:00",
+  "unit_tests": 36,
+  "tolerances": {
+    "hover_height_m": 0.02,
+    "circle_radius_m": 0.05,
+    "circle_height_m": 0.02,
+    "circle_speed_m_s": 0.02,
+    "leg_distance_m": 0.05,
+    "leg_mean_speed_m_s": 0.02,
+    "leg_height_m": 0.02,
+    "cross_track_m": 0.05,
+    "stop_speed_m_s": 0.02,
+    "yaw_deg": 1.0,
+    "touchdown_height_m": 0.001,
+    "maximum_descent_m_s": 0.01,
+    "convergence_position_m": 0.001,
+    "convergence_attitude_rad": 0.001
+  },
+  "flights": {
+    "hover": {
+      "metrics": {
+        "duration_s": 132.0,
+        "energy_wh": 8.816625645205797,
+        "usable_remaining_wh": 66.95137435479421,
+        "peak_battery_power_w": 544.5823293687915,
+        "peak_battery_current_a": 47.1499852267352,
+        "peak_motor_current_a": 15.993804002589986,
+        "required_pack_discharge_c": 5.749998198382341,
+        "demonstration_duration_s": 120.0
+      },
+      "checks": [
+        {
+          "name": "Nonnegative rotor speeds",
+          "value": 0.0,
+          "limit": 1e-08,
+          "unit": "rad/s below zero",
+          "passed": true
+        },
+        {
+          "name": "Pitch stays clear of Euler singularity",
+          "value": 0.0,
+          "limit": 1.3962634015954636,
+          "unit": "rad",
+          "passed": true
+        },
+        {
+          "name": "Motor current",
+          "value": 15.993804002589986,
+          "limit": 20.0,
+          "unit": "A",
+          "passed": true
+        },
+        {
+          "name": "Motor terminal voltage",
+          "value": 7.913003156449639,
+          "limit": 11.55,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "Applied shaft torque",
+          "value": 0.15,
+          "limit": 0.15,
+          "unit": "N m",
+          "passed": true
+        },
+        {
+          "name": "Rotor thrust",
+          "value": 4.243260577117186,
+          "limit": 13.0,
+          "unit": "N",
+          "passed": true
+        },
+        {
+          "name": "Battery usable energy",
+          "value": 8.816625645205797,
+          "limit": 75.768,
+          "unit": "Wh",
+          "passed": true
+        },
+        {
+          "name": "Ground penetration",
+          "value": 0.0,
+          "limit": 0.001,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Hover duration shortfall",
+          "value": 0.0,
+          "limit": 1e-09,
+          "unit": "s",
+          "passed": true
+        },
+        {
+          "name": "Hover height error",
+          "value": 6.466331470278419e-09,
+          "limit": 0.02,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Hover horizontal displacement",
+          "value": 0.0,
+          "limit": 0.02,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Hover speed",
+          "value": 1.0310240303172484e-08,
+          "limit": 0.02,
+          "unit": "m/s",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "convergence": {
+        "max_position_difference_m": 7.979463835239287e-07,
+        "max_angle_difference_rad": 0.0
+      }
+    },
+    "circle": {
+      "metrics": {
+        "duration_s": 80.0,
+        "energy_wh": 5.3424055162260125,
+        "usable_remaining_wh": 70.42559448377399,
+        "peak_battery_power_w": 240.54314725498705,
+        "peak_battery_current_a": 20.826246515583293,
+        "peak_motor_current_a": 7.496287768456621,
+        "required_pack_discharge_c": 2.539786160436987,
+        "demonstration_duration_s": 60.0
+      },
+      "checks": [
+        {
+          "name": "Nonnegative rotor speeds",
+          "value": 0.0,
+          "limit": 1e-08,
+          "unit": "rad/s below zero",
+          "passed": true
+        },
+        {
+          "name": "Pitch stays clear of Euler singularity",
+          "value": 0.022066837890412454,
+          "limit": 1.3962634015954636,
+          "unit": "rad",
+          "passed": true
+        },
+        {
+          "name": "Motor current",
+          "value": 7.496287768456621,
+          "limit": 20.0,
+          "unit": "A",
+          "passed": true
+        },
+        {
+          "name": "Motor terminal voltage",
+          "value": 6.859519046552454,
+          "limit": 11.55,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "Applied shaft torque",
+          "value": 0.06719867065310495,
+          "limit": 0.15,
+          "unit": "N m",
+          "passed": true
+        },
+        {
+          "name": "Rotor thrust",
+          "value": 3.258238170723563,
+          "limit": 13.0,
+          "unit": "N",
+          "passed": true
+        },
+        {
+          "name": "Battery usable energy",
+          "value": 5.3424055162260125,
+          "limit": 75.768,
+          "unit": "Wh",
+          "passed": true
+        },
+        {
+          "name": "Ground penetration",
+          "value": 0.0,
+          "limit": 0.001,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Circle duration shortfall",
+          "value": 0.0,
+          "limit": 1e-09,
+          "unit": "s",
+          "passed": true
+        },
+        {
+          "name": "Circle radius error",
+          "value": 0.0026919943218794984,
+          "limit": 0.05,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Circle height error",
+          "value": 1.1527358113605501e-06,
+          "limit": 0.02,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Circle speed error",
+          "value": 0.0006823944350731193,
+          "limit": 0.02,
+          "unit": "m/s",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "convergence": {
+        "max_position_difference_m": 3.2318592246838307e-12,
+        "max_angle_difference_rad": 3.0646714705643684e-10
+      }
+    },
+    "maneuver": {
+      "metrics": {
+        "duration_s": 242.0,
+        "energy_wh": 16.163298739771296,
+        "usable_remaining_wh": 59.60470126022871,
+        "peak_battery_power_w": 245.50156554981157,
+        "peak_battery_current_a": 21.255546800849487,
+        "peak_motor_current_a": 8.144192837368161,
+        "required_pack_discharge_c": 2.592139853762133,
+        "first_leg_distance_m": 4.975879514544027,
+        "first_leg_mean_speed_m_s": 0.9951759029088054,
+        "second_leg_distance_m": 4.975879746991219,
+        "second_leg_mean_speed_m_s": 0.9951759493982438,
+        "left_turn_deg": 90.01823681701929,
+        "max_descent_speed_m_s": 0.008928571422633293,
+        "final_height_m": 6.516163850829867e-10
+      },
+      "checks": [
+        {
+          "name": "Nonnegative rotor speeds",
+          "value": 0.0,
+          "limit": 1e-08,
+          "unit": "rad/s below zero",
+          "passed": true
+        },
+        {
+          "name": "Pitch stays clear of Euler singularity",
+          "value": 0.14326567353298572,
+          "limit": 1.3962634015954636,
+          "unit": "rad",
+          "passed": true
+        },
+        {
+          "name": "Motor current",
+          "value": 8.144192837368161,
+          "limit": 20.0,
+          "unit": "A",
+          "passed": true
+        },
+        {
+          "name": "Motor terminal voltage",
+          "value": 7.272189376035713,
+          "limit": 11.55,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "Applied shaft torque",
+          "value": 0.07351197439013964,
+          "limit": 0.15,
+          "unit": "N m",
+          "passed": true
+        },
+        {
+          "name": "Rotor thrust",
+          "value": 3.6362651703084357,
+          "limit": 13.0,
+          "unit": "N",
+          "passed": true
+        },
+        {
+          "name": "Battery usable energy",
+          "value": 16.163298739771296,
+          "limit": 75.768,
+          "unit": "Wh",
+          "passed": true
+        },
+        {
+          "name": "Ground penetration",
+          "value": 0.0,
+          "limit": 0.001,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Unexpected touchdown before landing",
+          "value": 0.0,
+          "limit": 0.0,
+          "unit": "contacts",
+          "passed": true
+        },
+        {
+          "name": "First leg distance error",
+          "value": 0.024120485455973117,
+          "limit": 0.05,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "First leg mean speed error",
+          "value": 0.004824097091194579,
+          "limit": 0.02,
+          "unit": "m/s",
+          "passed": true
+        },
+        {
+          "name": "First leg height error",
+          "value": 0.0020317639369451523,
+          "limit": 0.02,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "First leg cross-track error",
+          "value": 3.8630928038980506e-14,
+          "limit": 0.05,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Second leg distance error",
+          "value": 0.024120253008780956,
+          "limit": 0.05,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Second leg mean speed error",
+          "value": 0.004824050601756169,
+          "limit": 0.02,
+          "unit": "m/s",
+          "passed": true
+        },
+        {
+          "name": "Second leg height error",
+          "value": 0.002017685377132983,
+          "limit": 0.02,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Second leg cross-track error",
+          "value": 7.343308340068688e-06,
+          "limit": 0.05,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Stop speed at 16.5 s",
+          "value": 0.0034730785218799664,
+          "limit": 0.02,
+          "unit": "m/s",
+          "passed": true
+        },
+        {
+          "name": "Stop speed at 23 s",
+          "value": 3.726121928874356e-05,
+          "limit": 0.02,
+          "unit": "m/s",
+          "passed": true
+        },
+        {
+          "name": "Stop speed at 31.5 s",
+          "value": 0.0034731286618896787,
+          "limit": 0.02,
+          "unit": "m/s",
+          "passed": true
+        },
+        {
+          "name": "Left yaw turn error",
+          "value": 0.018236817019285922,
+          "limit": 1.0,
+          "unit": "deg",
+          "passed": true
+        },
+        {
+          "name": "Vertical takeoff horizontal drift",
+          "value": 3.5006081374081135e-14,
+          "limit": 0.02,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Takeoff final height error",
+          "value": 0.0004985023728739657,
+          "limit": 0.02,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Maximum landing descent speed",
+          "value": 0.008928571422633293,
+          "limit": 0.01,
+          "unit": "m/s",
+          "passed": true
+        },
+        {
+          "name": "Final touchdown height",
+          "value": 6.516163850829867e-10,
+          "limit": 0.001,
+          "unit": "m",
+          "passed": true
+        },
+        {
+          "name": "Final vertical speed",
+          "value": 7.864257505682684e-12,
+          "limit": 0.01,
+          "unit": "m/s",
+          "passed": true
+        },
+        {
+          "name": "Vertical landing horizontal drift",
+          "value": 0.0008994714472068925,
+          "limit": 0.02,
+          "unit": "m",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "convergence": {
+        "max_position_difference_m": 8.150113064431252e-07,
+        "max_angle_difference_rad": 1.1864521298685093e-06
+      }
+    }
+  },
+  "scope": "Numerical model verification; parameter identification and physical flight validation remain open.",
+  "passed": true
+}
