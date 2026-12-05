@@ -7,7 +7,7 @@ from motor import motor_operating_point
 from model_config import DEFAULT_MODEL
 
 
-def power_history(states, requested_torques, *, model=DEFAULT_MODEL):
+def power_history(states, requested_torques, *, model=DEFAULT_MODEL, motors_enabled=None):
     """states: (16,N); torque requests: (N,4). No regeneration is credited.
 
     Vmotor = Kt*Omega + R*I; I = tau_shaft/Kt + I0.
@@ -16,6 +16,14 @@ def power_history(states, requested_torques, *, model=DEFAULT_MODEL):
     """
     speeds = np.maximum(np.asarray(states)[12:16].T, 0.0)
     torques, currents, voltages = motor_operating_point(speeds, requested_torques, model=model)
+    if motors_enabled is not None:
+        enabled = np.asarray(motors_enabled, dtype=bool)
+        if enabled.shape != speeds.shape[:-1]:
+            raise ValueError("Expected one motor-enable flag per state sample.")
+        enabled = enabled[:, None]
+        torques = np.where(enabled, torques, 0.0)
+        currents = np.where(enabled, currents, 0.0)
+        voltages = np.where(enabled, voltages, model.motor_torque_constant * speeds)
     motor_electrical = np.sum(voltages * currents, axis=-1)
     battery_power = motor_electrical / model.esc_efficiency + model.electronics_power
     return {
@@ -29,7 +37,7 @@ def power_history(states, requested_torques, *, model=DEFAULT_MODEL):
     }
 
 
-def energy_history(times, states, requested_torques, *, model=DEFAULT_MODEL):
+def energy_history(times, states, requested_torques, *, model=DEFAULT_MODEL, motors_enabled=None):
     times = np.asarray(times, dtype=float)
     states = np.asarray(states, dtype=float)
     requested_torques = np.asarray(requested_torques, dtype=float)
@@ -41,7 +49,7 @@ def energy_history(times, states, requested_torques, *, model=DEFAULT_MODEL):
         raise ValueError("Expected states (16, N) and torque requests (N, 4).")
     if not np.all(np.isfinite(states)) or not np.all(np.isfinite(requested_torques)):
         raise ValueError("Energy history states and torques must be finite.")
-    result = power_history(states, requested_torques, model=model)
+    result = power_history(states, requested_torques, model=model, motors_enabled=motors_enabled)
     used = cumulative_trapezoid(result["battery_power"], times, initial=0.0) / 3600.0
     result.update({
         "energy_used_wh": used,

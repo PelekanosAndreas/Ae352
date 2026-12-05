@@ -1,7 +1,7 @@
-"""Traceable motor/propeller proxy calculations for the Menagerie airframe.
+"""Traceable motor/propeller estimates for the proposed F450 airframe.
 
 Reference numeric data are in data/components/reference_data.json.
-These actuator extensions are not specified in DeepMind's X2 MJCF.
+The torque fit is an APC manufacturer prediction, not flight identification.
 """
 
 import json

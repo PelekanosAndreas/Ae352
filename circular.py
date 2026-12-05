@@ -179,10 +179,12 @@ def main(show=True):
 
     np.savez(
         trajectory_path,
+        model_id="f450-symmetric-v1",
         time=solution.t,
         state=solution.y,
         altitude_bias=solution.altitude_bias,
         torque_requests=solution.torque_requests,
+        motors_enabled=solution.motors_enabled,
     )
 
     print("Trajectory saved:", trajectory_path)

@@ -33,6 +33,8 @@ def load_flight(path):
     if not path.exists():
         raise FileNotFoundError(f"{path.name} was not found. Run its simulation first.")
     with np.load(path, allow_pickle=False) as trajectory:
+        if "model_id" not in trajectory or trajectory["model_id"].item() != "f450-symmetric-v1":
+            raise ValueError("Old X2 trajectory; regenerate with validate_f450.py first.")
         times = np.asarray(trajectory["time"], dtype=float)
         states = np.asarray(trajectory["state"], dtype=float)
     if times.ndim != 1 or len(times) < 2:
@@ -65,13 +67,13 @@ def main(argv=None):
         parser.error("Please select 1, 2, or 3.")
 
     playback_speed = args.speed
-    if playback_speed is None:
+    if playback_speed is None and not args.snapshot:
         speed_text = input("Playback speed (press Enter for 4x): ").strip()
         try:
             playback_speed = float(speed_text) if speed_text else 4.0
         except ValueError:
             parser.error("Playback speed must be a positive, finite number.")
-    if not np.isfinite(playback_speed) or playback_speed <= 0:
+    if playback_speed is not None and (not np.isfinite(playback_speed) or playback_speed <= 0):
         parser.error("Playback speed must be positive and finite.")
 
     flight_name, filename = FLIGHTS[choice]

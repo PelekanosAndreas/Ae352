@@ -56,7 +56,7 @@ def desired_state(t):
     z, vz, az = move(t, 0, 6, 0, 1)
 
     if t >= 32:
-        z, vz, az = move(t, 32, 242, 1, 0)
+        z, vz, az = move(t, 32, 252, 1, -0.02)  # reference crosses ground; contact stops physical descent
 
     yaw, yaw_rate, yaw_acc = move(
         t, 17, 21, 0, np.pi / 2
@@ -170,7 +170,7 @@ def controlled_dynamics(t, state):
     )
 
 
-def simulate(rtol=1e-6, atol=1e-8, max_step=0.06, *, model=DEFAULT_MODEL, duration=242.0):
+def simulate(rtol=1e-6, atol=1e-8, max_step=0.06, *, model=DEFAULT_MODEL, duration=252.0):
     initial_state = np.zeros(16)
 
     initial_state[12:16] = np.sqrt(
@@ -185,7 +185,7 @@ def simulate(rtol=1e-6, atol=1e-8, max_step=0.06, *, model=DEFAULT_MODEL, durati
         return position[2], velocity[2], acceleration[2]
     return simulate_flight(
         maneuver_controller, altitude_reference, initial_state, simulation_time,
-        model=model, rtol=rtol, atol=atol, max_step=max_step,
+        model=model, rtol=rtol, atol=atol, max_step=max_step, disarm_after=32.0,
     )
 
 
@@ -195,13 +195,16 @@ def main(show=True):
 
     np.savez(
         trajectory_path,
+        model_id="f450-symmetric-v1",
         time=solution.t,
         state=solution.y,
         altitude_bias=solution.altitude_bias,
         torque_requests=solution.torque_requests,
+        motors_enabled=solution.motors_enabled,
     )
 
     print("Trajectory saved:", trajectory_path)
+    print("Touchdown events:", solution.contacts)
 
 
     x, y, z = solution.y[0:3]
@@ -218,7 +221,8 @@ def main(show=True):
 
     rotor_speeds = solution.y[12:16].T
 
-    electrical = energy_history(solution.t, solution.y, motor_torques)
+    electrical = energy_history(solution.t, solution.y, motor_torques,
+                                motors_enabled=solution.motors_enabled)
     currents = electrical["winding_currents"]
     power = electrical["battery_power"]
     energy_used = float(electrical["energy_used_wh"][-1])
@@ -273,7 +277,7 @@ def main(show=True):
     rotor_thrusts = kf * rotor_speeds**2
 
     max_current = np.max(currents)
-    max_motor_torque = np.max(motor_torques)
+    max_motor_torque = np.max(np.abs(electrical["applied_torques"]))
     max_rotor_speed = np.max(rotor_rpm)
     max_rotor_thrust = np.max(rotor_thrusts)
 
@@ -283,7 +287,7 @@ def main(show=True):
     print("Maximum rotor thrust:", round(max_rotor_thrust, 3), "N")
 
     print("Thrust limit satisfied:", max_rotor_thrust <= rotor_thrust_limit)
-    print("Battery capacity satisfied:", energy_used < battery_energy)
+    print("Battery capacity satisfied:", energy_used < DEFAULT_MODEL.battery_usable_energy)
 
 
     fig, ax = plt.subplots(figsize=(8, 7))

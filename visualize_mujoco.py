@@ -19,12 +19,12 @@ from scipy.spatial.transform import Rotation
 from parameters import mass, gravity, kf, kq, rotor_inertia
 from takeoff import takeoff_controller, simulate as simulate_takeoff_flight
 from parameters import rotor_spin_signs, airframe
+from f450_airframe import viewer_xml
 
 
-SCENE_PATH = Path(__file__).resolve().parent / "skydio_x2" / "x2_visual.xml"
 FRAME_RATE = 60
 PLAYBACK_SPEEDS = (0.25, 0.5, 1.0, 2.0, 4.0)
-CAMERA_DISTANCE = 1.65  # Drone Lab's close framing, scaled for the X2.
+CAMERA_DISTANCE = 1.65  # Drone Lab's close framing, scaled for the F450.
 # Slow the displayed blades so their motion is readable at 60 FPS. This never
 # changes rotor speeds, thrust, torque, or the ODE solution.
 PROPELLER_VISUAL_SPEED = 0.04
@@ -74,7 +74,7 @@ class Playback:
 
 
 def load_scene():
-    model = mujoco.MjModel.from_xml_path(str(SCENE_PATH))
+    model = mujoco.MjModel.from_xml_string(viewer_xml(airframe))
     data = mujoco.MjData(model)
     mujoco.mj_forward(model, data)
     return model, data
@@ -113,8 +113,8 @@ def reset_camera(camera, position):
 
 def apply_state(model, data, state, sim_time, propeller_angles=None):
     attitude = Rotation.from_euler("xyz", state[6:9])
-    # State position is COM displacement. Rotate about the source COM while
-    # preserving the original level-pose mesh clearance used by this viewer.
+    # State altitude is COM displacement from the supported ground pose.
+    # The F450 visual body origin is its estimated center of mass.
     com = airframe["flight_center_of_mass"]
     data.qpos[:3] = state[:3] + model.qpos0[:3] + com - attitude.apply(com)
     quaternion_xyzw = attitude.as_quat()
@@ -166,7 +166,7 @@ def status_text(playback, state, actual_rt, *, control="Altitude PID",
          mujoco.mjtGridPos.mjGRID_TOPLEFT.value, labels, values),
         (mujoco.mjtFontScale.mjFONTSCALE_150.value,
          mujoco.mjtGridPos.mjGRID_TOPRIGHT.value,
-         "AE 352\nSkydio X2", ""),
+         "AE 352\nF450 symmetric model", ""),
         (mujoco.mjtFontScale.mjFONTSCALE_100.value,
          mujoco.mjtGridPos.mjGRID_BOTTOMLEFT.value,
          "SPACE  Pause / resume\nR  Replay    C  Reset camera\n[ / ]  Playback speed", ""),

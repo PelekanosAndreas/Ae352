@@ -8,7 +8,7 @@ from parameters import mass, gravity, kf, kq
 from model_config import DEFAULT_MODEL
 
 
-def state_derivative(t, state, motor_torques, *, model=DEFAULT_MODEL):
+def state_derivative(t, state, motor_torques, *, model=DEFAULT_MODEL, motors_enabled=True):
     """16-state 6-DOF flight ODE; SI units, +Z up, intrinsic body rates.
 
     State = [world position(3), world velocity(3), roll/pitch/yaw(3),
@@ -24,7 +24,10 @@ def state_derivative(t, state, motor_torques, *, model=DEFAULT_MODEL):
     angular_velocity = state[9:12]
 
     rotor_speeds = state[12:16]
-    motor_torques = limit_motor_torques(rotor_speeds, motor_torques, model=model)
+    motor_torques = (
+        limit_motor_torques(rotor_speeds, motor_torques, model=model)
+        if motors_enabled else np.zeros(4)
+    )
 
     linear_acceleration = translational_acceleration(
         rotor_speeds, phi, theta, psi, model=model

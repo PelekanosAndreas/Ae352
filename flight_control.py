@@ -65,11 +65,16 @@ class FlightSolution:
     contacts: list
     nfev: int
     _extended_solution: object
+    landing_time: float | None = None
     success: bool = True
     message: str = "Flight integrated successfully."
 
     def sol(self, time_s):
         return self._extended_solution(time_s)[:16]
+
+    @property
+    def motors_enabled(self):
+        return np.ones_like(self.t, dtype=bool) if self.landing_time is None else self.t < self.landing_time
 
 
 def torque_history(solution, controller):
@@ -81,7 +86,7 @@ def torque_history(solution, controller):
 
 def simulate_flight(controller, reference, initial_state, times, *,
                     model=DEFAULT_MODEL, rtol=1e-6, atol=1e-8,
-                    max_step=np.inf, ground_height=0.0):
+                    max_step=np.inf, ground_height=0.0, disarm_after=None):
     """Integrate physical state plus one altitude-feedback state.
 
     The controller's nominal coefficients are fixed when model is perturbed.
@@ -98,10 +103,14 @@ def simulate_flight(controller, reference, initial_state, times, *,
     current = np.r_[initial_state.copy(), 0.0]
     current_time, end_time = float(times[0]), float(times[-1])
     contacts, segments = [], []
+    landing_time = None
     nfev = 0
 
     def free_derivative(t, extended):
         state, bias = extended[:16], extended[16]
+        if landing_time is not None and t >= landing_time:
+            physical = state_derivative(t, state, np.zeros(4), model=model, motors_enabled=False)
+            return np.r_[physical, 0.0]
         torque = controller(t, state, bias)
         physical = state_derivative(t, state, torque, model=model)
         memory = altitude_bias_rate(state[2], state[5], reference(t), bias)
@@ -115,7 +124,7 @@ def simulate_flight(controller, reference, initial_state, times, *,
     for _ in range(100):
         if current_time >= end_time:
             break
-        if grounded and free_derivative(current_time,current)[5] > LIFTOFF_ACCELERATION:
+        if grounded and landing_time is None and free_derivative(current_time,current)[5] > LIFTOFF_ACCELERATION:
             grounded = False
         contact_mode = grounded
 
@@ -127,7 +136,7 @@ def simulate_flight(controller, reference, initial_state, times, *,
 
         if grounded:
             def event(t, extended):
-                return free_derivative(t, extended)[5]-LIFTOFF_ACCELERATION
+                return -1.0 if landing_time is not None else free_derivative(t, extended)[5]-LIFTOFF_ACCELERATION
             event.direction = 1
         else:
             def event(t, extended):
@@ -155,6 +164,8 @@ def simulate_flight(controller, reference, initial_state, times, *,
                 "vertical_speed_before_m_s": incoming_speed,
                 "normal_impulse_n_s": max(0.0, -model.mass*incoming_speed),
             })
+        if not grounded and disarm_after is not None and next_time >= disarm_after:
+            landing_time = next_time
         current[2], current[5] = ground_height, 0.0
         grounded = not grounded
         current_time = next_time
@@ -182,5 +193,9 @@ def simulate_flight(controller, reference, initial_state, times, *,
         exact = times == contact["time_s"]
         extended[2, exact], extended[5, exact] = ground_height, 0.0
     states, bias = extended[:16], extended[16]
-    requests = np.array([controller(t, state, memory) for t, state, memory in zip(times, states.T, bias)])
-    return FlightSolution(times, states, bias, requests, contacts, nfev, extended_solution)
+    enabled = np.ones_like(times, dtype=bool) if landing_time is None else times < landing_time
+    requests = np.zeros((len(times), 4))
+    for i in np.flatnonzero(enabled):
+        requests[i] = controller(times[i], states[:, i], bias[i])
+    return FlightSolution(times, states, bias, requests, contacts, nfev, extended_solution,
+                          landing_time=landing_time)
