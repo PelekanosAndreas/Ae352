@@ -26,7 +26,7 @@ motor_kv = REFERENCE["sunnysky"]["kv_rpm_per_v"]
 motor_torque_constant = 60 / (2 * np.pi * motor_kv)  # SI DC-equivalent N*m/A
 motor_resistance = REFERENCE["sunnysky"]["resistance_ohm"]
 motor_no_load_current = REFERENCE["sunnysky"]["no_load_current_a_at_10v"]
-motor_current_limit = 20.0      # A, assumed conservative ESC/motor operating cap
+motor_current_limit = 13.0      # A, conservative DC-equivalent winding-current cap
 motor_torque_limit = 0.15       # N*m, net shaft torque command cap
 rotor_thrust_limit = airframe["rotor_thrust_limit"]  # highest documented bench thrust, used as allocation/check bound
 

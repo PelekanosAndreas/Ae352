@@ -54,15 +54,15 @@
     "hover": {
       "metrics": {
         "duration_s": 132.0,
-        "energy_wh": 7.527183932540466,
-        "usable_remaining_wh": 63.51281606745954,
-        "peak_battery_current_a": 49.68901967756326,
-        "peak_rotor_speed_rpm": 7025.214433331534,
+        "energy_wh": 7.52574427864831,
+        "usable_remaining_wh": 63.514255721351695,
+        "peak_battery_current_a": 39.53566155533669,
+        "peak_rotor_speed_rpm": 7025.2045238183055,
         "contact_events": []
       },
       "checks": {
         "energy_wh": {
-          "value": 7.527183932540466,
+          "value": 7.52574427864831,
           "limit": 71.04,
           "passed": true
         },
@@ -72,32 +72,32 @@
           "passed": true
         },
         "peak_winding_current_a": {
-          "value": 15.993804002589986,
-          "limit": 20.0,
+          "value": 13.0,
+          "limit": 13.0,
           "passed": true
         },
         "peak_shaft_torque_nm": {
-          "value": 0.15,
+          "value": 0.12082783434731646,
           "limit": 0.15,
           "passed": true
         },
         "peak_terminal_voltage_v": {
-          "value": 7.888662062355384,
+          "value": 7.889994671372119,
           "limit": 11.1,
           "passed": true
         },
         "peak_rotor_thrust_n": {
-          "value": 4.386733114773213,
+          "value": 4.386720739248,
           "limit": 7.700850000000001,
           "passed": true
         },
         "peak_battery_current_pack_a": {
-          "value": 49.68901967756326,
+          "value": 39.53566155533669,
           "limit": 200.0,
           "passed": true
         },
         "peak_battery_current_wiring_a": {
-          "value": 49.68901967756326,
+          "value": 39.53566155533669,
           "limit": 60.0,
           "passed": true
         },
@@ -127,7 +127,7 @@
           "passed": true
         },
         "hover_height_error_m": {
-          "value": 6.457470114185071e-09,
+          "value": 6.532217544652497e-09,
           "limit": 0.02,
           "passed": true
         },
@@ -137,7 +137,7 @@
           "passed": true
         },
         "hover_speed_m_s": {
-          "value": 1.0206397316543356e-08,
+          "value": 9.394937075509715e-09,
           "limit": 0.02,
           "passed": true
         }
@@ -166,7 +166,7 @@
         },
         "peak_winding_current_a": {
           "value": 6.171698805217194,
-          "limit": 20.0,
+          "limit": 13.0,
           "passed": true
         },
         "peak_shaft_torque_nm": {
@@ -240,26 +240,26 @@
     "maneuver": {
       "metrics": {
         "duration_s": 252.0,
-        "energy_wh": 12.929244739130318,
-        "usable_remaining_wh": 58.11075526086969,
-        "peak_battery_current_a": 18.86754009380165,
-        "peak_rotor_speed_rpm": 6301.621655861817,
+        "energy_wh": 12.929244748443198,
+        "usable_remaining_wh": 58.11075525155681,
+        "peak_battery_current_a": 18.867540445585966,
+        "peak_rotor_speed_rpm": 6301.621744875434,
         "contact_events": [
           {
-            "time_s": 222.4526858308194,
-            "vertical_speed_before_m_s": -0.001880261523001216,
-            "normal_impulse_n_s": 0.002575582234207066
+            "time_s": 222.4526858300145,
+            "vertical_speed_before_m_s": -0.0018802614775584835,
+            "normal_impulse_n_s": 0.002575582171959611
           }
         ],
-        "leg_1_distance_m": 4.975879518880746,
-        "leg_1_average_speed_m_s": 0.9951759037761493,
-        "leg_2_distance_m": 4.975879502969941,
-        "leg_2_average_speed_m_s": 0.9951759005939882,
-        "left_yaw_deg": 89.99584303898548
+        "leg_1_distance_m": 4.975879518835073,
+        "leg_1_average_speed_m_s": 0.9951759037670145,
+        "leg_2_distance_m": 4.975879503091902,
+        "leg_2_average_speed_m_s": 0.9951759006183805,
+        "left_yaw_deg": 89.99584302018371
       },
       "checks": {
         "energy_wh": {
-          "value": 12.929244739130318,
+          "value": 12.929244748443198,
           "limit": 71.04,
           "passed": true
         },
@@ -269,32 +269,32 @@
           "passed": true
         },
         "peak_winding_current_a": {
-          "value": 6.390565506511906,
-          "limit": 20.0,
+          "value": 6.390570161517912,
+          "limit": 13.0,
           "passed": true
         },
         "peak_shaft_torque_nm": {
-          "value": 0.05642431369339558,
+          "value": 0.056424359052612894,
           "limit": 0.15,
           "passed": true
         },
         "peak_terminal_voltage_v": {
-          "value": 7.016177897781432,
+          "value": 7.016177561205238,
           "limit": 11.1,
           "passed": true
         },
         "peak_rotor_thrust_n": {
-          "value": 3.5296097719655477,
+          "value": 3.5296098716806217,
           "limit": 7.700850000000001,
           "passed": true
         },
         "peak_battery_current_pack_a": {
-          "value": 18.86754009380165,
+          "value": 18.867540445585966,
           "limit": 200.0,
           "passed": true
         },
         "peak_battery_current_wiring_a": {
-          "value": 18.86754009380165,
+          "value": 18.867540445585966,
           "limit": 60.0,
           "passed": true
         },
@@ -314,77 +314,77 @@
           "passed": true
         },
         "absolute_pitch_rad": {
-          "value": 0.14326563159587924,
+          "value": 0.14326562056755954,
           "limit": 1.3962634015954636,
           "passed": true
         },
         "takeoff_horizontal_drift_m": {
-          "value": 3.6446311400217353e-16,
+          "value": 2.831379612368067e-16,
           "limit": 0.02,
           "passed": true
         },
         "takeoff_height_error_m": {
-          "value": 3.9920222113964954e-05,
+          "value": 3.992407817943189e-05,
           "limit": 0.02,
           "passed": true
         },
         "leg_1_distance_error_m": {
-          "value": 0.02412048111925369,
+          "value": 0.024120481164927376,
           "limit": 0.05,
           "passed": true
         },
         "leg_1_speed_error_m_s": {
-          "value": 0.004824096223850716,
+          "value": 0.00482409623298552,
           "limit": 0.02,
           "passed": true
         },
         "leg_1_height_error_m": {
-          "value": 0.0020322762777582604,
+          "value": 0.002032278210749583,
           "limit": 0.02,
           "passed": true
         },
         "leg_1_cross_track_error_m": {
-          "value": 4.4524384977637177e-13,
+          "value": 2.123152048918876e-13,
           "limit": 0.05,
           "passed": true
         },
         "leg_2_distance_error_m": {
-          "value": 0.024120497030058807,
+          "value": 0.0241204969080977,
           "limit": 0.05,
           "passed": true
         },
         "leg_2_speed_error_m_s": {
-          "value": 0.004824099406011806,
+          "value": 0.00482409938161954,
           "limit": 0.02,
           "passed": true
         },
         "leg_2_height_error_m": {
-          "value": 0.002018092683907735,
+          "value": 0.0020180916073064825,
           "limit": 0.02,
           "passed": true
         },
         "leg_2_cross_track_error_m": {
-          "value": 1.3814668118783402e-05,
+          "value": 1.3814583877724829e-05,
           "limit": 0.05,
           "passed": true
         },
         "hover_stop_speed_at_16.5_s": {
-          "value": 0.003473124293665216,
+          "value": 0.0034731304411171927,
           "limit": 0.02,
           "passed": true
         },
         "hover_stop_speed_at_23_s": {
-          "value": 4.238630006777555e-07,
+          "value": 4.238647027580044e-07,
           "limit": 0.02,
           "passed": true
         },
         "hover_stop_speed_at_31.5_s": {
-          "value": 0.00347329503824941,
+          "value": 0.003473268461873903,
           "limit": 0.02,
           "passed": true
         },
         "left_yaw_error_deg": {
-          "value": 0.004156961014516014,
+          "value": 0.004156979816286821,
           "limit": 1.0,
           "passed": true
         },
@@ -399,7 +399,7 @@
           "passed": true
         },
         "incoming_touchdown_speed_m_s": {
-          "value": 0.001880261523001216,
+          "value": 0.0018802614775584835,
           "limit": 0.01,
           "passed": true
         },
@@ -434,7 +434,7 @@
           "passed": true
         },
         "max_descent_speed_m_s": {
-          "value": 0.00869318181307012,
+          "value": 0.00869318181350131,
           "limit": 0.01,
           "passed": true
         },
@@ -449,7 +449,7 @@
           "passed": true
         },
         "landing_horizontal_drift_m": {
-          "value": 0.0008994996671569648,
+          "value": 0.0008994950758429691,
           "limit": 0.02,
           "passed": true
         }
@@ -462,15 +462,15 @@
       "hover": {
         "metrics": {
           "duration_s": 132.0,
-          "energy_wh": 7.993682213722995,
-          "usable_remaining_wh": 63.046317786277015,
-          "peak_battery_current_a": 49.68901967756326,
-          "peak_rotor_speed_rpm": 7025.214477350369,
+          "energy_wh": 7.992852862275686,
+          "usable_remaining_wh": 63.04714713772432,
+          "peak_battery_current_a": 39.53566155533669,
+          "peak_rotor_speed_rpm": 7025.204533746696,
           "contact_events": []
         },
         "checks": {
           "energy_wh": {
-            "value": 7.993682213722995,
+            "value": 7.992852862275686,
             "limit": 71.04,
             "passed": true
           },
@@ -480,32 +480,32 @@
             "passed": true
           },
           "peak_winding_current_a": {
-            "value": 15.993804002589986,
-            "limit": 20.0,
+            "value": 13.0,
+            "limit": 13.0,
             "passed": true
           },
           "peak_shaft_torque_nm": {
-            "value": 0.15,
+            "value": 0.12082783434731646,
             "limit": 0.15,
             "passed": true
           },
           "peak_terminal_voltage_v": {
-            "value": 7.888661892964774,
+            "value": 7.889994644273051,
             "limit": 11.1,
             "passed": true
           },
           "peak_rotor_thrust_n": {
-            "value": 4.3867331697463054,
+            "value": 4.386720751647093,
             "limit": 7.700850000000001,
             "passed": true
           },
           "peak_battery_current_pack_a": {
-            "value": 49.68901967756326,
+            "value": 39.53566155533669,
             "limit": 200.0,
             "passed": true
           },
           "peak_battery_current_wiring_a": {
-            "value": 49.68901967756326,
+            "value": 39.53566155533669,
             "limit": 60.0,
             "passed": true
           },
@@ -535,7 +535,7 @@
             "passed": true
           },
           "hover_height_error_m": {
-            "value": 8.008563623373988e-08,
+            "value": 8.122621308892519e-08,
             "limit": 0.02,
             "passed": true
           },
@@ -545,7 +545,7 @@
             "passed": true
           },
           "hover_speed_m_s": {
-            "value": 1.0879283222934723e-07,
+            "value": 1.1438760009714225e-07,
             "limit": 0.02,
             "passed": true
           }
@@ -574,7 +574,7 @@
           },
           "peak_winding_current_a": {
             "value": 6.6052644353139485,
-            "limit": 20.0,
+            "limit": 13.0,
             "passed": true
           },
           "peak_shaft_torque_nm": {
@@ -678,7 +678,7 @@
           },
           "peak_winding_current_a": {
             "value": 6.66544732775619,
-            "limit": 20.0,
+            "limit": 13.0,
             "passed": true
           },
           "peak_shaft_torque_nm": {
@@ -869,15 +869,15 @@
       "hover": {
         "metrics": {
           "duration_s": 132.0,
-          "energy_wh": 8.018783617851902,
-          "usable_remaining_wh": 63.021216382148104,
-          "peak_battery_current_a": 49.68901967756326,
-          "peak_rotor_speed_rpm": 7025.214453552864,
+          "energy_wh": 8.018028894822015,
+          "usable_remaining_wh": 63.02197110517799,
+          "peak_battery_current_a": 39.53566155533669,
+          "peak_rotor_speed_rpm": 7025.204642553477,
           "contact_events": []
         },
         "checks": {
           "energy_wh": {
-            "value": 8.018783617851902,
+            "value": 8.018028894822015,
             "limit": 71.04,
             "passed": true
           },
@@ -887,32 +887,32 @@
             "passed": true
           },
           "peak_winding_current_a": {
-            "value": 15.993804002589986,
-            "limit": 20.0,
+            "value": 13.0,
+            "limit": 13.0,
             "passed": true
           },
           "peak_shaft_torque_nm": {
-            "value": 0.15,
+            "value": 0.12082783434731646,
             "limit": 0.15,
             "passed": true
           },
           "peak_terminal_voltage_v": {
-            "value": 7.888662004433351,
+            "value": 7.889994640745935,
             "limit": 11.1,
             "passed": true
           },
           "peak_rotor_thrust_n": {
-            "value": 4.167396483025364,
+            "value": 4.167384843154138,
             "limit": 7.700850000000001,
             "passed": true
           },
           "peak_battery_current_pack_a": {
-            "value": 49.68901967756326,
+            "value": 39.53566155533669,
             "limit": 200.0,
             "passed": true
           },
           "peak_battery_current_wiring_a": {
-            "value": 49.68901967756326,
+            "value": 39.53566155533669,
             "limit": 60.0,
             "passed": true
           },
@@ -942,7 +942,7 @@
             "passed": true
           },
           "hover_height_error_m": {
-            "value": 9.808756740170566e-08,
+            "value": 9.917559551375632e-08,
             "limit": 0.02,
             "passed": true
           },
@@ -952,7 +952,7 @@
             "passed": true
           },
           "hover_speed_m_s": {
-            "value": 1.314026780570032e-07,
+            "value": 1.3307912881535281e-07,
             "limit": 0.02,
             "passed": true
           }
@@ -981,7 +981,7 @@
           },
           "peak_winding_current_a": {
             "value": 6.630415048066133,
-            "limit": 20.0,
+            "limit": 13.0,
             "passed": true
           },
           "peak_shaft_torque_nm": {
@@ -1085,7 +1085,7 @@
           },
           "peak_winding_current_a": {
             "value": 6.679940056465152,
-            "limit": 20.0,
+            "limit": 13.0,
             "passed": true
           },
           "peak_shaft_torque_nm": {
@@ -1276,15 +1276,15 @@
       "hover": {
         "metrics": {
           "duration_s": 132.0,
-          "energy_wh": 7.527183932540466,
-          "usable_remaining_wh": 59.672816067459536,
-          "peak_battery_current_a": 52.52839223056687,
-          "peak_rotor_speed_rpm": 7025.214433331534,
+          "energy_wh": 7.52574427864831,
+          "usable_remaining_wh": 59.67425572135169,
+          "peak_battery_current_a": 41.794842215641644,
+          "peak_rotor_speed_rpm": 7025.2045238183055,
           "contact_events": []
         },
         "checks": {
           "energy_wh": {
-            "value": 7.527183932540466,
+            "value": 7.52574427864831,
             "limit": 67.2,
             "passed": true
           },
@@ -1294,32 +1294,32 @@
             "passed": true
           },
           "peak_winding_current_a": {
-            "value": 15.993804002589986,
-            "limit": 20.0,
+            "value": 13.0,
+            "limit": 13.0,
             "passed": true
           },
           "peak_shaft_torque_nm": {
-            "value": 0.15,
+            "value": 0.12082783434731646,
             "limit": 0.15,
             "passed": true
           },
           "peak_terminal_voltage_v": {
-            "value": 7.888662062355384,
+            "value": 7.889994671372119,
             "limit": 10.5,
             "passed": true
           },
           "peak_rotor_thrust_n": {
-            "value": 4.386733114773213,
+            "value": 4.386720739248,
             "limit": 7.700850000000001,
             "passed": true
           },
           "peak_battery_current_pack_a": {
-            "value": 52.52839223056687,
+            "value": 41.794842215641644,
             "limit": 200.0,
             "passed": true
           },
           "peak_battery_current_wiring_a": {
-            "value": 52.52839223056687,
+            "value": 41.794842215641644,
             "limit": 60.0,
             "passed": true
           },
@@ -1349,7 +1349,7 @@
             "passed": true
           },
           "hover_height_error_m": {
-            "value": 6.457470114185071e-09,
+            "value": 6.532217544652497e-09,
             "limit": 0.02,
             "passed": true
           },
@@ -1359,7 +1359,7 @@
             "passed": true
           },
           "hover_speed_m_s": {
-            "value": 1.0206397316543356e-08,
+            "value": 9.394937075509715e-09,
             "limit": 0.02,
             "passed": true
           }
@@ -1388,7 +1388,7 @@
           },
           "peak_winding_current_a": {
             "value": 6.171698805217194,
-            "limit": 20.0,
+            "limit": 13.0,
             "passed": true
           },
           "peak_shaft_torque_nm": {
@@ -1462,26 +1462,26 @@
       "maneuver": {
         "metrics": {
           "duration_s": 252.0,
-          "energy_wh": 12.929244739130318,
-          "usable_remaining_wh": 54.270755260869684,
-          "peak_battery_current_a": 19.94568524201889,
-          "peak_rotor_speed_rpm": 6301.621655861817,
+          "energy_wh": 12.929244748443198,
+          "usable_remaining_wh": 54.27075525155681,
+          "peak_battery_current_a": 19.945685613905162,
+          "peak_rotor_speed_rpm": 6301.621744875434,
           "contact_events": [
             {
-              "time_s": 222.4526858308194,
-              "vertical_speed_before_m_s": -0.001880261523001216,
-              "normal_impulse_n_s": 0.002575582234207066
+              "time_s": 222.4526858300145,
+              "vertical_speed_before_m_s": -0.0018802614775584835,
+              "normal_impulse_n_s": 0.002575582171959611
             }
           ],
-          "leg_1_distance_m": 4.975879518880746,
-          "leg_1_average_speed_m_s": 0.9951759037761493,
-          "leg_2_distance_m": 4.975879502969941,
-          "leg_2_average_speed_m_s": 0.9951759005939882,
-          "left_yaw_deg": 89.99584303898548
+          "leg_1_distance_m": 4.975879518835073,
+          "leg_1_average_speed_m_s": 0.9951759037670145,
+          "leg_2_distance_m": 4.975879503091902,
+          "leg_2_average_speed_m_s": 0.9951759006183805,
+          "left_yaw_deg": 89.99584302018371
         },
         "checks": {
           "energy_wh": {
-            "value": 12.929244739130318,
+            "value": 12.929244748443198,
             "limit": 67.2,
             "passed": true
           },
@@ -1491,32 +1491,32 @@
             "passed": true
           },
           "peak_winding_current_a": {
-            "value": 6.390565506511906,
-            "limit": 20.0,
+            "value": 6.390570161517912,
+            "limit": 13.0,
             "passed": true
           },
           "peak_shaft_torque_nm": {
-            "value": 0.05642431369339558,
+            "value": 0.056424359052612894,
             "limit": 0.15,
             "passed": true
           },
           "peak_terminal_voltage_v": {
-            "value": 7.016177897781432,
+            "value": 7.016177561205238,
             "limit": 10.5,
             "passed": true
           },
           "peak_rotor_thrust_n": {
-            "value": 3.5296097719655477,
+            "value": 3.5296098716806217,
             "limit": 7.700850000000001,
             "passed": true
           },
           "peak_battery_current_pack_a": {
-            "value": 19.94568524201889,
+            "value": 19.945685613905162,
             "limit": 200.0,
             "passed": true
           },
           "peak_battery_current_wiring_a": {
-            "value": 19.94568524201889,
+            "value": 19.945685613905162,
             "limit": 60.0,
             "passed": true
           },
@@ -1536,77 +1536,77 @@
             "passed": true
           },
           "absolute_pitch_rad": {
-            "value": 0.14326563159587924,
+            "value": 0.14326562056755954,
             "limit": 1.3962634015954636,
             "passed": true
           },
           "takeoff_horizontal_drift_m": {
-            "value": 3.6446311400217353e-16,
+            "value": 2.831379612368067e-16,
             "limit": 0.02,
             "passed": true
           },
           "takeoff_height_error_m": {
-            "value": 3.9920222113964954e-05,
+            "value": 3.992407817943189e-05,
             "limit": 0.02,
             "passed": true
           },
           "leg_1_distance_error_m": {
-            "value": 0.02412048111925369,
+            "value": 0.024120481164927376,
             "limit": 0.05,
             "passed": true
           },
           "leg_1_speed_error_m_s": {
-            "value": 0.004824096223850716,
+            "value": 0.00482409623298552,
             "limit": 0.02,
             "passed": true
           },
           "leg_1_height_error_m": {
-            "value": 0.0020322762777582604,
+            "value": 0.002032278210749583,
             "limit": 0.02,
             "passed": true
           },
           "leg_1_cross_track_error_m": {
-            "value": 4.4524384977637177e-13,
+            "value": 2.123152048918876e-13,
             "limit": 0.05,
             "passed": true
           },
           "leg_2_distance_error_m": {
-            "value": 0.024120497030058807,
+            "value": 0.0241204969080977,
             "limit": 0.05,
             "passed": true
           },
           "leg_2_speed_error_m_s": {
-            "value": 0.004824099406011806,
+            "value": 0.00482409938161954,
             "limit": 0.02,
             "passed": true
           },
           "leg_2_height_error_m": {
-            "value": 0.002018092683907735,
+            "value": 0.0020180916073064825,
             "limit": 0.02,
             "passed": true
           },
           "leg_2_cross_track_error_m": {
-            "value": 1.3814668118783402e-05,
+            "value": 1.3814583877724829e-05,
             "limit": 0.05,
             "passed": true
           },
           "hover_stop_speed_at_16.5_s": {
-            "value": 0.003473124293665216,
+            "value": 0.0034731304411171927,
             "limit": 0.02,
             "passed": true
           },
           "hover_stop_speed_at_23_s": {
-            "value": 4.238630006777555e-07,
+            "value": 4.238647027580044e-07,
             "limit": 0.02,
             "passed": true
           },
           "hover_stop_speed_at_31.5_s": {
-            "value": 0.00347329503824941,
+            "value": 0.003473268461873903,
             "limit": 0.02,
             "passed": true
           },
           "left_yaw_error_deg": {
-            "value": 0.004156961014516014,
+            "value": 0.004156979816286821,
             "limit": 1.0,
             "passed": true
           },
@@ -1621,7 +1621,7 @@
             "passed": true
           },
           "incoming_touchdown_speed_m_s": {
-            "value": 0.001880261523001216,
+            "value": 0.0018802614775584835,
             "limit": 0.01,
             "passed": true
           },
@@ -1656,7 +1656,7 @@
             "passed": true
           },
           "max_descent_speed_m_s": {
-            "value": 0.00869318181307012,
+            "value": 0.00869318181350131,
             "limit": 0.01,
             "passed": true
           },
@@ -1671,7 +1671,7 @@
             "passed": true
           },
           "landing_horizontal_drift_m": {
-            "value": 0.0008994996671569648,
+            "value": 0.0008994950758429691,
             "limit": 0.02,
             "passed": true
           }
